@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# Trained Model Artifacts (large binary files)
+model.pkl
+scaler.pkl
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Flask
+instance/
+.webassets-cache
+
+# Logs
+*.log

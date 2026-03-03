@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Disease Risk Predictor | AI-Powered Assessment</title>
+  <meta name="description" content="Get an instant, AI-powered heart disease risk assessment by entering your clinical parameters. Free, private, and accurate." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <span class="header__icon">🫀</span>
+    <h1 class="header__title">Heart Disease Risk Predictor</h1>
+    <p class="header__subtitle">Enter your clinical parameters below to receive an instant, AI-powered cardiovascular risk assessment.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ This tool is for educational purposes only and does not replace professional medical advice. Always consult a qualified physician.
+    </div>
+
+    <!-- ========== FORM ========== -->
+    <form id="heartForm" novalidate>
+
+      <!-- SECTION 1: Demographics -->
+      <div class="card">
+        <div class="card__title">👤 Demographics</div>
+        <div class="form-grid">
+
+          <!-- Age -->
+          <div class="field">
+            <label for="ageSlider">Age</label>
+            <div class="slider-wrapper">
+              <div class="slider-value-display">
+                <span id="ageValue">54</span>
+                <small style="color:var(--text-muted)">years</small>
+              </div>
+              <input type="range" id="ageSlider" min="20" max="90" value="54"
+                     aria-label="Patient Age" />
+            </div>
+            <input type="hidden" id="age" />
+            <!-- Sync hidden input to slider -->
+            <script>
+              document.getElementById('ageSlider').addEventListener('input', function() {
+                document.getElementById('age').value = this.value;
+              });
+              document.getElementById('age').value = 54;
+            </script>
+          </div>
+
+          <!-- Sex -->
+          <div class="field">
+            <label>Sex</label>
+            <div class="toggle-group" id="sexToggle">
+              <div class="toggle-btn" data-value="1">♂ Male</div>
+              <div class="toggle-btn" data-value="0">♀ Female</div>
+            </div>
+            <input type="hidden" id="sex" value="1" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 2: Cardiac Symptoms -->
+      <div class="card">
+        <div class="card__title">❤️ Cardiac Symptoms</div>
+        <div class="form-grid">
+
+          <!-- Chest Pain Type -->
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Chest Pain Type</label>
+            <div class="radio-group" id="cpGroup">
+              <div class="radio-card" data-value="0">Asymptomatic</div>
+              <div class="radio-card" data-value="1">Atypical Angina</div>
+              <div class="radio-card" data-value="2">Non-anginal Pain</div>
+              <div class="radio-card" data-value="3">Typical Angina</div>
+            </div>
+            <input type="hidden" id="cp" value="0" />
+          </div>
+
+          <!-- Exercise-induced Angina -->
+          <div class="field">
+            <label>Exercise-induced Angina</label>
+            <div class="toggle-group" id="exangToggle">
+              <div class="toggle-btn" data-value="0">No</div>
+              <div class="toggle-btn" data-value="1">Yes</div>
+            </div>
+            <input type="hidden" id="exang" value="0" />
+          </div>
+
+          <!-- ST Depression (Oldpeak) -->
+          <div class="field">
+            <label for="oldpeak">ST Depression (Oldpeak)</label>
+            <input type="number" id="oldpeak" placeholder="e.g. 1.0" step="0.1" min="0" max="10" value="1.0" />
+            <span class="hint">Exercise-induced ST depression relative to rest (0.0 – 6.5)</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 3: Vitals & Lab Values -->
+      <div class="card">
+        <div class="card__title">🩺 Vitals &amp; Lab Values</div>
+        <div class="form-grid">
+
+          <!-- Resting Blood Pressure -->
+          <div class="field">
+            <label for="trestbps">Resting Blood Pressure</label>
+            <input type="number" id="trestbps" placeholder="e.g. 130" min="80" max="250" value="130" />
+            <span class="hint">Measured on admission (mm Hg)</span>
+          </div>
+
+          <!-- Serum Cholesterol -->
+          <div class="field">
+            <label for="chol">Serum Cholesterol</label>
+            <input type="number" id="chol" placeholder="e.g. 240" min="100" max="600" value="240" />
+            <span class="hint">mg/dl</span>
+          </div>
+
+          <!-- Fasting Blood Sugar -->
+          <div class="field">
+            <label>Fasting Blood Sugar &gt; 120 mg/dl?</label>
+            <div class="toggle-group" id="fbsToggle">
+              <div class="toggle-btn" data-value="0">No</div>
+              <div class="toggle-btn" data-value="1">Yes</div>
+            </div>
+            <input type="hidden" id="fbs" value="0" />
+          </div>
+
+          <!-- Max Heart Rate -->
+          <div class="field">
+            <label for="thalachSlider">Max Heart Rate Achieved</label>
+            <div class="slider-wrapper">
+              <div class="slider-value-display">
+                <span id="thalachValue">150</span>
+                <small style="color:var(--text-muted)">bpm</small>
+              </div>
+              <input type="range" id="thalachSlider" min="60" max="220" value="150"
+                     aria-label="Maximum Heart Rate" />
+            </div>
+            <input type="hidden" id="thalach" />
+            <script>
+              document.getElementById('thalachSlider').addEventListener('input', function() {
+                document.getElementById('thalach').value = this.value;
+              });
+              document.getElementById('thalach').value = 150;
+            </script>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION 4: ECG & Advanced Tests -->
+      <div class="card">
+        <div class="card__title">📈 ECG &amp; Advanced Parameters</div>
+        <div class="form-grid">
+
+          <!-- Resting ECG -->
+          <div class="field">
+            <label>Resting ECG Results</label>
+            <div class="radio-group" id="restecgGroup">
+              <div class="radio-card" data-value="0">Normal</div>
+              <div class="radio-card" data-value="1">ST-T Wave Abnormality</div>
+              <div class="radio-card" data-value="2">LV Hypertrophy</div>
+            </div>
+            <input type="hidden" id="restecg" value="0" />
+          </div>
+
+          <!-- Slope of ST segment -->
+          <div class="field">
+            <label>Slope of Peak Exercise ST Segment</label>
+            <div class="radio-group" id="slopeGroup">
+              <div class="radio-card" data-value="0">Upsloping</div>
+              <div class="radio-card" data-value="1">Flat</div>
+              <div class="radio-card" data-value="2">Downsloping</div>
+            </div>
+            <input type="hidden" id="slope" value="0" />
+          </div>
+
+          <!-- Number of Major Vessels -->
+          <div class="field">
+            <label>Major Vessels Coloured by Fluoroscopy</label>
+            <div class="radio-group" id="caGroup">
+              <div class="radio-card" data-value="0">0 vessels</div>
+              <div class="radio-card" data-value="1">1 vessel</div>
+              <div class="radio-card" data-value="2">2 vessels</div>
+              <div class="radio-card" data-value="3">3 vessels</div>
+            </div>
+            <input type="hidden" id="ca" value="0" />
+          </div>
+
+          <!-- Thalassemia -->
+          <div class="field">
+            <label>Thalassemia</label>
+            <div class="radio-group" id="thalGroup">
+              <div class="radio-card" data-value="1">Normal</div>
+              <div class="radio-card" data-value="2">Fixed Defect</div>
+              <div class="radio-card" data-value="3">Reversible Defect</div>
+            </div>
+            <input type="hidden" id="thal" value="1" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Error message -->
+      <div id="errorMsg" class="error-msg"></div>
+
+      <!-- Submit -->
+      <button type="submit" id="submitBtn" class="submit-btn">
+        <span class="btn-text">🫀 Predict My Heart Risk</span>
+        <div class="spinner"></div>
+      </button>
+
+    </form>
+
+    <!-- ========== RESULTS ========== -->
+    <div id="results">
+      <div class="result-card" id="resultCard">
+
+        <!-- Risk Badge -->
+        <span id="riskBadge" class="risk-level-badge">—</span>
+
+        <!-- Gauge -->
+        <div class="gauge-wrapper">
+          <canvas id="gaugeCanvas" width="340" height="200"></canvas>
+        </div>
+
+        <!-- Headline & Message -->
+        <h2 id="resultHeadline" class="result-headline"></h2>
+        <p  id="resultMessage"  class="result-message"></p>
+
+        <!-- Probability Bar -->
+        <div class="prob-bar-wrapper">
+          <div class="prob-bar-label">
+            <span>Risk Probability</span>
+            <span id="probPct">0%</span>
+          </div>
+          <div class="prob-bar-track">
+            <div id="probBarFill" class="prob-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Health Tips -->
+        <div class="tips-grid">
+          <div class="tip-item"><span>🥗</span>Eat a heart-healthy, low-sodium diet</div>
+          <div class="tip-item"><span>🏃</span>30 min of aerobic exercise daily</div>
+          <div class="tip-item"><span>🚭</span>Avoid smoking and limit alcohol</div>
+          <div class="tip-item"><span>🩺</span>Schedule regular check-ups</div>
+        </div>
+
+        <button id="retakeBtn" class="retake-btn">↩ Take Assessment Again</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
